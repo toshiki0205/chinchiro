@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ちんちろゲーム</title>
+  <link rel="stylesheet" href="chinchiro.css">
+</head>
+<body>
+  <main class="wrap">
+    <h1>ちんちろ</h1>
+    <section class="players">
+      <div class="playersHeader">
+        <div>プレイヤー: <span id="playerName">Player 1</span></div>
+        <div>
+          <button id="addPlayer">プレイヤーを追加</button>
+        </div>
+      </div>
+      <div id="playersList" class="playersList"></div>
+    </section>
+
+    <section class="hud">
+      <div>コイン: <span id="coins">100</span></div>
+      <button id="betPlus">賭け +10</button>
+      <button id="betMinus">賭け -10</button>
+      <div>賭け: <span id="bet">10</span></div>
+      <button id="roll">サイコロを振る</button>
+    </section>
+
+    <section class="gameControls">
+      <div>親: <span id="dealerName">-</span></div>
+      <div>現在の対戦相手: <span id="currentChild">-</span></div>
+      <div class="controlButtons">
+        <button id="startRound">ラウンド開始</button>
+        <button id="dealerRoll">親が役を決める（親用）</button>
+        <button id="confirmDealer">親が確定する</button>
+        <button id="nextChild">次の子へ</button>
+      </div>
+      <div class="info">親は3回まで振って役を決められます。役が出たら確定。</div>
+    </section>
+
+    <section class="settlement">
+      <h2>決算履歴</h2>
+      <div id="settlementLog" class="settlementLog"></div>
+    </section>
+
+    <div class="diceRow">
+      <canvas id="d1" width="120" height="120"></canvas>
+      <canvas id="d2" width="120" height="120"></canvas>
+      <canvas id="d3" width="120" height="120"></canvas>
+    </div>
+
+    <div id="result" class="result"></div>
+
+    <p class="help">ルール（簡略）: 4-5-6 勝ち, 1-2-3 負け, スリーカードは強い勝ち。通常はペア→余りが点数。賭けに勝つとコインを獲得。</p>
+  </main>
+  <script src="chinchiro.js"></script>
+</body>
+</html>
